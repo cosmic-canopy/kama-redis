@@ -112,14 +112,14 @@ Anything not in a release yet is refused clearly rather than half there: before 
   - reconnection, examples, hardening and docs (phase 7a).
 
   The order: phase 4 (done 2026-10-18), then 5 (done 2026-10-18), then 7a (done 2026-10-19), then the release
-  (published 2026-10-19). The first publish stopped at the registry's `kama check` with cstar's 0.9.675, which
-  refused the reader (KRD-9); `146a4d8` fixed it, and that is what is published. The registry checks with cstar's
+  (published 2026-10-19). The first publish stopped at the registry's `kama check` with kama's 0.9.675, which
+  refused the reader (KRD-9); `146a4d8` fixed it, and that is what is published. The registry checks with kama's
   newest build, not CI's tag: gate on that build before calling a release ready.
 - **0.2.0, topologies:** Cluster and Sentinel (phase 6). Published 2026-10-21, from `f9b7d38`, on kama ≥ 0.9.707.
 - **0.3.0, scale:** a pool shared across isolates, and hardening across a failover (phase 7b), client-side caching
   (phase 4's research and decisions, kept below), and a credentials provider: a contract called at each connect, and
   live re-AUTH when its credentials change (moved here from "Carried" on 2026-10-21; seven of the eight peers have one).
-  Ready 2026-10-21 (phase 7b, steps 0–8); held by KRD-16, since cstar's newest build, which the registry checks with,
+  Ready 2026-10-21 (phase 7b, steps 0–8); held by KRD-16, since kama's newest build, which the registry checks with,
   took KR-230 (`std::net::Ready` became `Event`) before any tag had it; ported on 2026-10-22 to v0.9.719, which has
   it, and on kama ≥ 0.9.719 since. Published 2026-10-26, from `c1410b5` (the registry's `bba82ef`).
 - **0.4.0, typed commands:** phase 8. A method per command and the Redis 8 modules, typed, were the largest day-to-day
@@ -137,7 +137,7 @@ Anything not in a release yet is refused clearly rather than half there: before 
     reconnect skips the certificate and its signature. It needs `^0.1.8`;
   - `Command.addFields(value: Serializable)` (HSET from a struct);
   - a `<Map>` adapter;
-  - measuring the typed read of `DynamicArray<uint8>`, byte by byte, before asking cstar for a bulk read;
+  - measuring the typed read of `DynamicArray<uint8>`, byte by byte, before asking kama for a bulk read;
   - postgres's seeded mutations of every scripted reply (its phase 8 S2d: each must end in an error, never a panic),
     beside the resp reader's hostile vectors here.
 - **The published description** (`kama.json`'s, on the registry) names cluster and sentinel, which come in 0.2.0. A
@@ -206,7 +206,7 @@ matrix live, debug and release, standalone, under Sentinel and as a cluster; eve
 - **KRD-15** (shared mutable state) has its answer in v0.9.734: `Locked<T>` and `ReadWriteLocked<T>` (KR-226),
   measured in KAMA_GAPS.md. A pool-wide cache, one slot map under a cluster pool, a shared master hint and one token
   cache per provider are now possible, and are under "Carried". Using one moves the floor to v0.9.734.
-- **Neighbours:** kama tagged v0.9.720, v0.9.726 and v0.9.734 (cstar's build is 0.9.744). The package, both test
+- **Neighbours:** kama tagged v0.9.720, v0.9.726 and v0.9.734 (kama's dev build is 0.9.744). The package, both test
   programs and every example check clean on v0.9.734 and `0.9.744+g90169f87`, and the floor stays v0.9.719 until the
   package needs more. `@kama/tls` 0.1.8 (2026-10-24) adds TLS 1.3 session resumption and fixes a client that stalled
   on a server's session tickets. The examples' locks pin it (the newest `^0.1.6` admits), and the package's own locks
@@ -381,8 +381,8 @@ The sources:
 - **The peers, at the survey's tags:** redis-py 8.1.0, go-redis v9.23.0, Jedis 8.0.2, node-redis redis@6.3.0, rueidis
   v1.0.79, Valkey GLIDE v2.5.3 (its pool is on unreleased main), and Lettuce 7.9.0 in part.
 - **The servers:** probes P1–P5, run live on all eight in throwaway containers; phase 6's failover captures for P7.
-- **kama:** step 0's repros R1–R12, on v0.9.707 and cstar's `0.9.713+g03d52a6b`, debug, release and sanitized;
-  cstar's `channel.kama`, `poll.kama` and `atomic.kama`; its ROADMAP's KR-3 and KR-226.
+- **kama:** step 0's repros R1–R12, on v0.9.707 and kama's `0.9.713+g03d52a6b`, debug, release and sanitized;
+  kama's `channel.kama`, `poll.kama` and `atomic.kama`; its ROADMAP's KR-3 and KR-226.
 
 The bar is 7a's and phase 6's:
 - every form honoured or refused;
@@ -557,7 +557,7 @@ and not depended on.
 - **A lease gives a plain `Connection`,** so every kind of command works through it, blocking ones and WATCH included.
   Pools are what PY, GR and JE use, and every multiplexing peer still keeps a pool for those commands.
 - **The maintainer wants the optimal design once kama allows it.** So KRD-14 (fibers, or a channel a `Poller` can wait
-  on) and KRD-15 (`Locked<T>`) say what each would unlock, for cstar to rank them. When one lands, this package adds a
+  on) and KRD-15 (`Locked<T>`) say what each would unlock, for kama to rank them. When one lands, this package adds a
   multiplexed client or a shared cache beside the pool.
 
 **2. On a cluster a lease holds a whole `Cluster`** (the maintainer's choice).
@@ -671,7 +671,7 @@ approach". The model is rueidis's.
 ### The session's steps
 
 Each step ends green before its commit:
-- `tools/test.sh`, debug and release, on v0.9.707 and on cstar's newest build;
+- `tools/test.sh`, debug and release, on v0.9.707 and on kama's newest build;
 - `tools/test-integration.sh` on all eight servers, alone, under Sentinel and as a cluster;
 - the step's mutations (`tools/mutations/7b-sN.json`), every one CAUGHT, with the live ones run after the matrix;
 - this file, AGENTS.redis.md and the CHANGELOG's Unreleased section.
@@ -843,7 +843,7 @@ Each step ends green before its commit:
      - the acquire's own check moved to the live test with `reconnect=off`, since the scripted server cannot stage a
        close between a release and the next acquire.
    - **Gates:** `tools/test.sh` debug and release on v0.9.707 and 0.9.715, and the integration matrix on all eight
-     servers. The mutations ran on v0.9.707: by then cstar's tree held KR-230's `Poller` change, uncommitted, which
+     servers. The mutations ran on v0.9.707: by then kama's tree held KR-230's `Poller` change, uncommitted, which
      its build reads from `lib/`, and nothing that uses `std::net::Ready` compiled with it.
 5. **Done (2026-10-21).** **The pool under Sentinel and on a cluster.**
    - **What was built:**
@@ -886,7 +886,7 @@ Each step ends green before its commit:
        writes, so a check at acquire was the same work twice: it was removed (`Cluster.settleIdle`), and C2 is caught.
      - S1 (no check of a pooled connection at acquire) matters only with `reconnect=off`, which the scripted server
        cannot stage between a release and an acquire: IP2, live, is that case, and S1 was dropped.
-   - **Gates:** `tools/test.sh` debug and release on v0.9.707 and on cstar's committed 0.9.716 (`d1ed4554` with its own
+   - **Gates:** `tools/test.sh` debug and release on v0.9.707 and on kama's committed 0.9.716 (`d1ed4554` with its own
      `lib/` and `include/`, since its working tree held KR-230 uncommitted), and the integration matrix on all eight
      servers. After the acquire check was removed, the unit gate and the mutations ran again, and
      `pool_failover_test.kama` ran live on all eight.
@@ -936,7 +936,7 @@ Each step ends green before its commit:
      - Two live mutations went (HI2, no resync at a lease's release; HI3, no round trip after a write): live, the
        invalidation is on the socket before the next read, so only the scripted server stages the race, where H4 and
        H5 are CAUGHT.
-   - **Gates:** `tools/test.sh` debug and release on v0.9.707 and on cstar's committed 0.9.716, and the integration
+   - **Gates:** `tools/test.sh` debug and release on v0.9.707 and on kama's committed 0.9.716, and the integration
      matrix on all eight servers, with step 7's hardening; the live cache and hardening tests ran again on all eight
      after their last changes.
 7. **Done (2026-10-21).** **Live hardening across failovers** (`pool_hardening_test.kama`).
@@ -982,10 +982,10 @@ Each step ends green before its commit:
      `libraryVersion()` say 0.3.0; "Decided, and why", "Phase 7b".
    - The gates from a clean clone, `tools/check-readme.sh` and `tools/check-examples.sh`, and `kama publish --dry-run`.
      Pushed and published on the maintainer's word.
-   - **Blocked from publishing by KRD-16:** by the end of the session cstar had committed KR-230 (0.9.718) and KR-201
+   - **Blocked from publishing by KRD-16:** by the end of the session kama had committed KR-230 (0.9.718) and KR-201
      (0.9.719), so its newest build, the registry's, refuses `std::net::Ready`, while v0.9.707, the newest tag, has
      nothing else.
-   - **Unblocked (2026-10-22):** cstar tagged v0.9.719. The port moved the floor and CI's pin there, gave
+   - **Unblocked (2026-10-22):** kama tagged v0.9.719. The port moved the floor and CI's pin there, gave
      `Transport.wait` this package's own `Interest` and `Ready`, and waits through one `Events` per socket transport,
      registered again only when the side waited for changes (`SocketPoll`). Mutations in `tools/mutations/krd16.json`.
    - **The port's gates:** `tools/test.sh` on v0.9.719 and on `0.9.719+g00e13b15`, and the matrix on all eight servers
@@ -1496,11 +1496,11 @@ redial, so keys are skipped without a word.
 ### The session's steps
 
 Each step ends green before its commit:
-- `tools/test.sh`, debug and release, on v0.9.667 and on cstar's newest build;
+- `tools/test.sh`, debug and release, on v0.9.667 and on kama's newest build;
 - the live matrix, once it exists;
 - the step's mutations (`tools/mutations/6-sN.json`), every one CAUGHT, with live mutations run after the matrix.
 
-0. **Done (2026-10-20).** This plan, and the repros ("Decided, and why", "Phase 6"). KRD-11 filed: cstar's 0.9.684
+0. **Done (2026-10-20).** This plan, and the repros ("Decided, and why", "Phase 6"). KRD-11 filed: kama's 0.9.684
    refuses `fn int32 main()`, which every tag requires.
 1. **Done (2026-10-20).** **Topologies:** `tools/redis.sh up|down|env|cli|logs|smoke --topology cluster|sentinel
    [--server S]`, in containers of their own.
@@ -1944,10 +1944,10 @@ Each step ends green before its commit:
       past `max_redirects`, a split command's failure); the examples; the tests' topologies and generators.
     - **The CHANGELOG's 0.2.0**, with what a caller of 0.1.0 may need to change in one list.
     - **The version** is 0.2.0 in `kama.json` and `libraryVersion()`.
-    - **`@kama/tls` ^0.1.6** (released 2026-10-20 for cstar's newest build): the range moved from ^0.1.3, every lock
+    - **`@kama/tls` ^0.1.6** (released 2026-10-20 for kama's newest build): the range moved from ^0.1.3, every lock
       pins 0.1.6, and its own floor is still kama 0.9.523.
     - **The gates**, from a clean clone after the dependency moved: `tools/test.sh` on v0.9.667, debug and release,
-      every example built; the same on the v0.9.690 tag and on cstar's newest build (0.9.707), through KRD-11's copy;
+      every example built; the same on the v0.9.690 tag and on kama's newest build (0.9.707), through KRD-11's copy;
       `kama check` and `kama build` of the package on 0.9.707, which is the registry's check; the live matrix on all
       eight servers, debug and release, and the examples and the README's programs on all eight.
     - **Found on the way:** on redis-8.2's release run, the CLIENT KILL in the cluster SCAN's test landed between a
@@ -2139,7 +2139,7 @@ where servers differ, and step 1 writes each capture into `tools/gen-server-vect
 
 ### The session's steps
 Each step ends green before its commit:
-- `tools/test.sh`, debug and release, on CI's tag and on cstar's newest build;
+- `tools/test.sh`, debug and release, on CI's tag and on kama's newest build;
 - the live matrix.
 
 0. **Done (2026-10-18).** Repros: a `Subscriber` that takes a `Connection` by value and hands it back, a `Delivery`
@@ -2294,7 +2294,7 @@ three modes, each named for what it checks, as the peers' three states are.
 ### The session's steps
 
 Each step ends green before its commit:
-- `tools/test.sh`, debug and release, on CI's tag and on cstar's newest build;
+- `tools/test.sh`, debug and release, on CI's tag and on kama's newest build;
 - from step 2 on, the live matrix.
 
 0. **Done (2026-10-18).** The sources above, the decisions, and the repros ("Decided, and why", "Phase 5").
@@ -2492,16 +2492,16 @@ it fail (`tools/mutate.sh`, postgres's rule).
 ### The session's steps
 
 Each step ends green before its commit:
-- `tools/test.sh`, debug and release, on CI's tag and on cstar's newest build;
+- `tools/test.sh`, debug and release, on CI's tag and on kama's newest build;
 - from step 1 on, the live matrix;
 - from step 2 on, the step's mutations, every one CAUGHT.
 
-While KRD-9 was refusing the reader, the newest tag (`v0.9.673`) stood in for cstar's newest build; since the
-reader moves its bytes one at a time, cstar's 0.9.675 builds and passes it too.
+While KRD-9 was refusing the reader, the newest tag (`v0.9.673`) stood in for kama's newest build; since the
+reader moves its bytes one at a time, kama's 0.9.675 builds and passes it too.
 
 0. **Done (2026-10-19).**
    - This plan, from the sources above.
-   - The repros ("Decided, and why", "Phase 7a"), on v0.9.667 and cstar's 0.9.675, debug and release.
+   - The repros ("Decided, and why", "Phase 7a"), on v0.9.667 and kama's 0.9.675, debug and release.
    - KRD-9, filed when 0.9.675 refused the reader's slide.
    - `tools/mutate.sh`, ported from postgres. Its baseline mutation, `nextReply` no longer losing the connection, is
      CAUGHT by "call: a hangup mid-reply".
@@ -2710,7 +2710,7 @@ whole matrix live, debug and release. The plan was drawn up on 2026-10-08 from p
 v9, redis-py 8 and Lettuce 7 source; the redis.io and valkey.io command pages; postgres's `src/query.kama` (the
 `PgParam` contract, its adapters, the `pg"…"` tag) and `src/decode.kama` (`column::<T>`, `CellReader`); and kama's
 SPEC, prelude and compiler source. Its decisions are under "Decided, and why", "Phase 3". Step 0b confirmed the kama
-facts they rest on by repro, on 0.9.542 and on cstar's 0.9.558.
+facts they rest on by repro, on 0.9.542 and on kama's 0.9.558.
 
 **Two compiler gaps shape it** (KAMA_GAPS.md):
 - **KPG-38**: two files that convert the same primitive to the same contract fail a release build. It is fixed in
@@ -2728,7 +2728,7 @@ When a tag has both fixes: raise the floor and the CI pin, drop the one-file rul
 ### The session's steps
 
 Each step ends green before its commit:
-- `tools/test.sh`, debug and release, on `v0.9.542` (CI's) and on cstar's newest build;
+- `tools/test.sh`, debug and release, on `v0.9.542` (CI's) and on kama's newest build;
 - the live tests on the matrix.
 
 Every step below is done (2026-10-09), each in its own commit ("Phase 3, step N").
@@ -2810,7 +2810,7 @@ Every step below is done (2026-10-09), each in its own commit ("Phase 3, step N"
 **Carried past phase 3, by decision:**
 - `Command.addFields(value: Serializable)` for HSET from a struct (no adapter can cover every struct);
 - a `<Map>` adapter;
-- measuring the per-byte typed read of `DynamicArray<uint8>` before asking cstar for a bulk read;
+- measuring the per-byte typed read of `DynamicArray<uint8>` before asking kama for a bulk read;
 - ~~once a tag has KPG-38's and KRD-7's fixes: the `DynamicArray<uint8>`, `DynamicArray<T>` and `Uuid` adapters, and
   lifting the one-conversion-file rule~~ (done 2026-10-13, v0.9.573).
 
@@ -3231,7 +3231,7 @@ confirmed the kama facts underneath, and are listed at the end.
 ### Phase 4
 
 Drawn up 2026-10-13 (see "Phase 4: where to start" for the sources and the proposals, which hold unless this section
-says otherwise). Step 0's repros, run 2026-10-18 on v0.9.667 and cstar's 0.9.668, debug and release, confirmed the kama
+says otherwise). Step 0's repros, run 2026-10-18 on v0.9.667 and kama's 0.9.668, debug and release, confirmed the kama
 facts underneath; they are listed at the end.
 
 - **A `Subscriber` holds its `Connection` in a `DynamicArray` of zero or one,** as `Opener` holds its dialer. A
@@ -3318,7 +3318,7 @@ facts underneath; they are listed at the end.
 ### Phase 5
 
 Drawn up 2026-10-18 (see "Phase 5: where to start" for the sources and the proposals, which hold unless this section
-says otherwise). Step 0's repros, run 2026-10-18 on v0.9.667 and cstar's 0.9.668, confirmed the kama facts underneath.
+says otherwise). Step 0's repros, run 2026-10-18 on v0.9.667 and kama's 0.9.668, confirmed the kama facts underneath.
 
 - **What step 0's repros showed** (in the session's scratchpad, against `@kama/tls` 0.1.2 from the registry):
   - A `TlsStream` over a resource that makes a `Transport`-like contract a `ReliableStream`, inside a resource that
@@ -3368,7 +3368,7 @@ says otherwise). Step 0's repros, run 2026-10-18 on v0.9.667 and cstar's 0.9.668
 ### Phase 7a
 
 Drawn up 2026-10-19 (see "Phase 7a: where to start" for the sources and the decisions, which hold unless this section
-says otherwise). Step 0's repros, run 2026-10-19 on v0.9.667 and cstar's 0.9.675, debug and release, confirmed the kama
+says otherwise). Step 0's repros, run 2026-10-19 on v0.9.667 and kama's 0.9.675, debug and release, confirmed the kama
 facts underneath.
 
 - **What step 0's repros showed** (in the session's scratchpad):
@@ -3385,7 +3385,7 @@ facts underneath.
     (`Reconnect(ReconnectError)`), and its `message()` can call the inner one's. So can a variant holding the array
     directly. Both build, `Sendable`, in debug and release.
   - `std::time::sleep` and `std::random::Rng.fromEntropy()` are there, both `unsafe`, for the backoff and its jitter.
-- **Found on the way:** KRD-9. cstar's 0.9.675 refuses `Reader.spare`'s slide of the unread bytes (two windows of one
+- **Found on the way:** KRD-9. kama's 0.9.675 refuses `Reader.spare`'s slide of the unread bytes (two windows of one
   buffer, one written). v0.9.667 and v0.9.673 build it.
 - **`tools/mutate.sh`** is postgres's, with `--server S` and this repo's `REDISTEST_*` settings. Each step from 2 on
   adds `tools/mutations/7a-sN.json`.
@@ -3393,7 +3393,7 @@ facts underneath.
 ### Phase 6
 
 Drawn up 2026-10-19 (see "Phase 6: where to start" for the sources and the decisions, which hold unless this section
-says otherwise). Step 0's repros, run 2026-10-20 on v0.9.667 and cstar's 0.9.690, debug and release, confirmed the kama
+says otherwise). Step 0's repros, run 2026-10-20 on v0.9.667 and kama's 0.9.690, debug and release, confirmed the kama
 facts underneath.
 
 - **What step 0's repros showed** (in the session's scratchpad):
@@ -3447,14 +3447,14 @@ facts underneath.
     MOVED says where. A pipeline follows ASK command by command, since nothing ties its commands together.
   - **`readyOnce` was not needed.** A node's `Config` sets `reconnect_timeout` to 1 ms, so its own redial makes one
     try and returns `Reconnect`, and the cluster's loop paces the next.
-- **Found on the way:** KRD-11. cstar's 0.9.684 refuses `fn int32 main()`, and every tag (v0.9.667, v0.9.675) refuses
+- **Found on the way:** KRD-11. kama's 0.9.684 refuses `fn int32 main()`, and every tag (v0.9.667, v0.9.675) refuses
   `fn uint8 main()`. With the ten `main`s edited in a scratch copy, `tools/test.sh` is green on 0.9.690. KRD-9 is
   still open there.
 
 ### Phase 7b
 
 Drawn up 2026-10-21 (see "Phase 7b: where to start" for the sources and the decisions, which hold unless this section
-says otherwise). Step 0's repros (R1–R12, under "What the sources showed") ran on v0.9.707 and cstar's 0.9.713, debug,
+says otherwise). Step 0's repros (R1–R12, under "What the sources showed") ran on v0.9.707 and kama's 0.9.713, debug,
 release and sanitized, and confirmed the kama facts underneath.
 
 - **What building it settled:**
@@ -3485,7 +3485,7 @@ release and sanitized, and confirmed the kama facts underneath.
     than the INCR": a failover can discard the INCR itself, so the latter is no evidence about the cache.
   - **The `Transport` contract owns its readiness types** (2026-10-22, the KRD-16 port; the maintainer agreed).
     `wait` takes `redis::Interest` and answers `redis::Ready`, the shapes std's had, where it named `std::net`'s.
-    - cstar's ruling on KRD-16 concerned std: std keeps one way to wait on a socket (GOALS #4), and before 1.0 a
+    - kama's ruling on KRD-16 concerned std: std keeps one way to wait on a socket (GOALS #4), and before 1.0 a
       source break is allowed. That is why the contract should not name std's types: each such break would reach every
       caller's own transport.
     - tokio 1.0 keeps mio's types out of its public API, and hyper 1.0 defines its own `rt::Read`/`Write` rather than
@@ -3495,7 +3495,7 @@ release and sanitized, and confirmed the kama facts underneath.
     - If `@kama/postgres` makes the same change, the two should use these names.
 - **Found on the way:**
   - KRD-13 (step 0): `kama check` takes an `Optional<R>` where a resource `R` is wanted; only clang refuses it.
-  - cstar's working tree held KR-230's `Poller` (`std::net::Ready` becomes `Event`, with a token) uncommitted from
+  - kama's working tree held KR-230's `Poller` (`std::net::Ready` becomes `Event`, with a token) uncommitted from
     step 4's gate on, and its build reads `lib/` live, so nothing here compiled with it. The gates used its committed
     0.9.716 with its own `lib/` and `include/`. When KR-230 lands, this package's `Transport.wait`, which returns
     `std::net::Ready`, changes with it: raised with the maintainer.

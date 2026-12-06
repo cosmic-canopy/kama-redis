@@ -16,7 +16,7 @@ protocol over `std::net`, a non-blocking `Transport` with deadlines, TLS from `@
 the matching part of its code before designing something here. Copy what fits; do not depend on it.
 
 - **A gap goes in KAMA_GAPS.md the moment it is hit**, reduced to a repro and run on the named compiler.
-  The cstar project reads that file and fixes from it, usually within a session. So do not build a
+  The kama project reads that file and fixes from it, usually within a session. So do not build a
   workaround you would not want to delete. If a workaround is unavoidable, name it in the entry.
 
 **The package needs kama ≥ 0.9.1073**, declared as `"kama"` in every manifest here, and CI pins `v0.9.1073`. That is the
@@ -48,15 +48,16 @@ first tagged compiler with everything this package relies on (users install tagg
   (was `core::env`), the `Deserializer` member `duplicateKey`, and `give` on a consuming call such as `join()`.
 
 Verified on v0.9.675 (2026-10-19, the build the registry published 0.1.0 with), for 0.2.0 on the v0.9.707 tag
-(2026-10-21, the newest tag and cstar's newest build), and for 0.3.0 on the v0.9.719 tag and cstar's
+(2026-10-21, the newest tag and kama's newest build), and for 0.3.0 on the v0.9.719 tag and kama's
 `0.9.719+g00e13b15` (2026-10-22; published 2026-10-26), with `@kama/tls` ^0.1.6, the first release that builds on
 0.9.696 and later. On 2026-10-26 the package, both test programs and every example checked clean on v0.9.734 and
 `0.9.744+g90169f87` too, and the examples' locks moved to `@kama/tls` 0.1.8.
-Check `git -C ~/Documents/cstar status --short lib include` before a gate: cstar's build reads its `lib/` live, so
-another session's uncommitted std change breaks every compile mid-gate. `ci.yml` moves the pin only with the floor. Gate on CI's tag, and on cstar's newest build when it has one (`~/Documents/cstar/out/<platform>/kama`): that build
-is under active work and has regressed before (KRD-8; KRD-9, where 0.9.675 refused `Reader.spare`'s copy). **The
-registry checks a publish with cstar's newest build**, so a package that only builds on the tags does not publish:
-gate on that build too before calling a release ready. Install a tag beside your own with cstar's `install.sh`
+Before a gate on a dev build, check `git status --short lib include` in its kama checkout: the build reads its `lib/`
+live, so another session's uncommitted std change breaks every compile mid-gate. `ci.yml` moves the pin only with the
+floor. Gate on CI's tag, and on kama's newest build when it has one (a kama checkout's `out/<platform>/kama`): that
+build is under active work and has regressed before (KRD-8; KRD-9, where 0.9.675 refused `Reader.spare`'s copy). **The
+registry checks a publish with kama's newest build**, so a package that only builds on the tags does not publish:
+gate on that build too before calling a release ready. Install a tag beside your own with kama's `install.sh`
 (`KAMA_HOME=<dir> KAMA_VERSION=v0.9.719`), and run the gates with `KAMA=<dir>/bin/kama`.
 - `string.find` answers `Optional<isize>` since 0.9.706; nothing here calls it.
 
@@ -364,7 +365,7 @@ printed first.
   - No shadowing: a parameter cannot have the name of a function in scope, nor a match binding the name of a local.
   - A `ConstView` local must be rooted: pass the view as a by-value parameter to a helper instead.
   - A static function is called with `::`; `.` on a type calls a constructor.
-  - A method cannot take type parameters (a cstar decision), so typed access is a free generic function.
+  - A method cannot take type parameters (a kama decision), so typed access is a free generic function.
   - Never put a `Shared` in anything that must be `Sendable`; its count is not atomic.
   - An `IoError` is a value: branch on `e.kind()`.
   - Reserved words bite as names: every C keyword (`out`, `float`, `double`, `register`, …) and kama's own (`base`,

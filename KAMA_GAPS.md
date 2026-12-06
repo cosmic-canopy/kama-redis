@@ -1,14 +1,14 @@
 # Gaps found in kama, from building @kama/redis
 
-It is written **for the cstar project**: each entry is reduced to the smallest program or file that shows it.
+It is written **for the kama project**: each entry is reduced to the smallest program or file that shows it.
 Every entry with a repro was **run** on the version named. Nothing is inferred from reading the spec. An entry
-that is an absence cites the cstar files that show it instead. This file is excluded from the published
+that is an absence cites the kama files that show it instead. This file is excluded from the published
 package, as it is in `@kama/postgres` and `@kama/sodium`.
 
 **Current compiler:** `kama 0.9.719` (tag `v0.9.719`), which CI pins and the manifests' floor names. It moved from
 `v0.9.667` to `v0.9.690` on 2026-10-20, which closed KRD-11, to `v0.9.707` on 2026-10-21, which closed KRD-9 and
 KRD-12, and to `v0.9.719` on 2026-10-22, which closed KRD-13, KRD-14 and KRD-16: the tree carries no workaround. Each repro is
-also run on cstar's newest build, which the registry publishes with: on 2026-10-22, `0.9.719+g00e13b15`. On
+also run on kama's newest build, which the registry publishes with: on 2026-10-22, `0.9.719+g00e13b15`. On
 2026-10-26 the package, both test programs and every example checked clean on v0.9.734, the newest tag, and on
 `0.9.744+g90169f87`; the floor stays v0.9.719 until the package needs more. `@kama/tls` 0.1.5 did not build on 0.9.696 and later (four
 statements after a `while (true)`, and from 0.9.706 a `string.find` whose type changed); 0.1.6 does, and this
@@ -21,7 +21,7 @@ here, say so and we will follow it.
 **Open now:** none. Entries are numbered KRD-1, KRD-2, …. A gap this package hits that `@kama/postgres` already
 filed is cited by its KPG number rather than filed again.
 
-**Finding a fix:** since 0.9.532, cstar's commit messages describe a defect in kama's own terms and cite no other
+**Finding a fix:** since 0.9.532, kama's commit messages describe a defect in its own terms and cite no other
 project's gap ids. A fix is found by re-running the entry's repro on the newest compiler, and recorded here with
 the commit that made it pass.
 
@@ -44,7 +44,7 @@ same change, the first tag with all three.
 
 ### KRD-15 · MED · No shared mutable state across isolates: a cache per pool, a shared slot map and a shared master hint wait for KR-226 — FIXED in v0.9.734 (KR-226)
 
-**Found** 2026-10-21, planning 0.3.0. An absence: cstar's ROADMAP KR-226 (`Locked<T>`, a lock window), which names "a
+**Found** 2026-10-21, planning 0.3.0. An absence: kama's ROADMAP KR-226 (`Locked<T>`, a lock window), which names "a
 shared cache, a connection table" as its case.
 
 **What it costs.** Isolates share nothing mutable. `Shared` is not `Sendable`, and `Atomic<T>` holds a scalar
@@ -92,7 +92,7 @@ round trip to an owner isolate this entry measured. Each design it names is poss
 
 ### KRD-14 · MED · An isolate cannot wait on a socket and a channel at once, so a connection shared by isolates cannot multiplex — FIXED in 0.9.719 (KR-201), tagged in v0.9.719
 
-**Found** 2026-10-21, planning 0.3.0 (docs/ROADMAP.md, "Phase 7b: where to start"). An absence, so it cites cstar's
+**Found** 2026-10-21, planning 0.3.0 (docs/ROADMAP.md, "Phase 7b: where to start"). An absence, so it cites kama's
 files rather than a repro.
 
 **What it costs.** Five of the eight Redis clients surveyed share one connection per server among their callers and
@@ -129,7 +129,7 @@ Either one makes a multiplexed client the better design here, and this package w
 
 **Workaround:** none. The pool is the design until one lands (ROADMAP, phase 7b, decision 1).
 
-**Since:** cstar's 0.9.719 (KR-201) adds `Poller.waker(token:)` and `Receiver.wakeOnSend`, "a channel is one more
+**Since:** kama's 0.9.719 (KR-201) adds `Poller.waker(token:)` and `Receiver.wakeOnSend`, "a channel is one more
 thing a loop waits on", and the v0.9.719 tag carries it (2026-10-22). This entry's repro and a multiplexed connection
 are to be tried on it, and the entry closed or narrowed.
 
@@ -162,13 +162,13 @@ So a connection shared by isolates can multiplex now, and with 16 callers it cos
 multiplexed connection beside the pool is under "Carried, to be placed in a release" in docs/ROADMAP.md. KR-3 (fibers)
 would remove the hop as well.
 
-### KRD-16 · MED · KR-230 removed `std::net::Ready` with no tag that has `Event`: no source builds on both the newest tag and cstar's newest build, so 0.3.0 cannot publish — FIXED by the v0.9.719 tag
+### KRD-16 · MED · KR-230 removed `std::net::Ready` with no tag that has `Event`: no source builds on both the newest tag and kama's newest build, so 0.3.0 cannot publish — FIXED by the v0.9.719 tag
 
-**Found** 2026-10-21, gating 0.3.0. cstar's KR-230 (`Poller` over each OS's own mechanism, 0.9.717–0.9.718) replaced
+**Found** 2026-10-21, gating 0.3.0. kama's KR-230 (`Poller` over each OS's own mechanism, 0.9.717–0.9.718) replaced
 `Ready` with `Event` and `Events`, and `Poller.add`/`wait` now take a token and a ready list. No tag carries it: the
 newest is v0.9.707. This package's users install tags, so its floor is v0.9.707 and CI pins it, while the registry
-checks a publish with cstar's newest build. Each half refuses what the other needs, so a release built on today's tag
-cannot publish, and one ported to KR-230 cannot build for its users. 0.3.0 is ready, gated on v0.9.707 and on cstar's
+checks a publish with kama's newest build. Each half refuses what the other needs, so a release built on today's tag
+cannot publish, and one ported to KR-230 cannot build for its users. 0.3.0 is ready, gated on v0.9.707 and on kama's
 committed 0.9.716, and waits on this.
 
 **Repro**, two whole programs, `kama check` on each:
@@ -212,7 +212,7 @@ carries both.
 **Workaround:** none built. When a tag carries KR-230, the port is planned to give `Transport.wait` a `Ready` of this
 package's own, so that a later change to `std::net` changes no user's `Transport` again (raised with the maintainer).
 
-**Closed** 2026-10-22: cstar tagged v0.9.719 (2026-10-22), with KR-230 and KR-201, rather than keeping `Ready` beside
+**Closed** 2026-10-22: kama tagged v0.9.719 (2026-10-22), with KR-230 and KR-201, rather than keeping `Ready` beside
 the new forms (GOALS #4, one way to do a thing; pre-1.0 source breaks are allowed). On v0.9.719 and
 `0.9.719+g00e13b15` alike, `old.kama` fails (3 errors, "module `std.net` does not export `Ready`") and `new.kama` is
 OK. The floor and CI pin moved to v0.9.719, and the port went as planned: `Transport.wait` takes `redis::Interest` and
@@ -221,7 +221,7 @@ through one `Events` each, and register a socket again only when the side waited
 
 ### KRD-13 · MED · `kama check` takes an `Optional<R>` where a resource `R` is wanted, and only the C compiler refuses it — FIXED in 0.9.715, tagged in v0.9.719
 
-**Found** 2026-10-21, on `0.9.707` (tag `v0.9.707`) and cstar's `0.9.713+g03d52a6b`, writing phase 7b's first repro:
+**Found** 2026-10-21, on `0.9.707` (tag `v0.9.707`) and kama's `0.9.713+g03d52a6b`, writing phase 7b's first repro:
 `taken.add(item: this.provider.pop())`, which is wrong, since `pop()` answers `Optional<T>`. For a number the checker
 refuses the same mistake, in good words: "a local is declared `int32`, so it cannot be initialized with an
 `Optional<int32>` — take its value out with `match`". It also refuses an unrelated resource ("argument `b` expects a
@@ -257,14 +257,14 @@ it at once, so nothing is worked around.
 **Workaround:** none needed; the code takes the value out with `match (give p) { case Some(value: x): … }`, as it
 should.
 
-**Closed** 2026-10-22: on v0.9.719 and cstar's `0.9.719+g00e13b15`, `kama check` refuses both lines of the repro in
+**Closed** 2026-10-22: on v0.9.719 and kama's `0.9.719+g00e13b15`, `kama check` refuses both lines of the repro in
 the number case's words: "a local expects a `Box`, so it cannot be given an `Optional<Box>` — take its value out with
-`match` (`case Some(value: v): …` / `case None: …`)" at 8:4, and the same for argument `b` at 9:4. cstar's `d4357ddb`
+`match` (`case Some(value: v): …` / `case None: …`)" at 8:4, and the same for argument `b` at 9:4. kama's `d4357ddb`
 (0.9.715). Nothing here worked around it.
 
 ### KRD-12 · MED · A value-producing `match` arm that ends in `panic` has no form both kinds of compiler take — FIXED in 0.9.696, tagged in v0.9.707
 
-**Found** 2026-10-20, on cstar's `0.9.696+gc86f3e82`, a build of work then staged and not yet committed (its
+**Found** 2026-10-20, on kama's `0.9.696+gc86f3e82`, a build of work then staged and not yet committed (its
 VERSION and SPEC.md, *Unreachable code is an error*). The new rule refuses a statement after one that never
 completes, a `panic` among them, and lets a value-producing arm end in a `panic`. The tags take neither half: an arm
 must end in `:=` or in `return`, `break` or `continue`. So an arm that can only stop the program builds on one kind of
@@ -306,7 +306,7 @@ goes.
 
 ### KRD-9 · MED · 0.9.675 refuses copying between two windows of one buffer, and std has no in-place copy — FIXED in 0.9.694, tagged in v0.9.707
 
-**Found** 2026-10-19, on cstar's `0.9.675+g4afcda97`, at its first build of this package. It is a regression of
+**Found** 2026-10-19, on kama's `0.9.675+g4afcda97`, at its first build of this package. It is a regression of
 `ada8bd36` ("check: a `ref` argument that holds the receiver is refused, and a contract receiver is judged"). The
 package builds on `v0.9.667` and `v0.9.673`. Once a tag carries the rule, it does not build at all:
 `src/resp/reader.kama:187`, `Reader.spare`, slides the unread bytes to the front of its buffer before it reads more.
@@ -376,7 +376,7 @@ byte loop is gone, and `tools/mutations/krd9-slide.json` aims at the call (`resp
 
 ### KRD-11 · MED · `main`'s type changed with no overlap: every tag refuses `fn uint8 main()`, and 0.9.684 refuses `fn int32 main()` — CLOSED by the floor's move to v0.9.690
 
-**Found** 2026-10-20, on cstar's `0.9.690+g735d65c8`. The rule came in `d0ffc06e` ("check: `main` returns the exit
+**Found** 2026-10-20, on kama's `0.9.690+g735d65c8`. The rule came in `d0ffc06e` ("check: `main` returns the exit
 status in the platform's own type; `fn int32 main()` is refused", 0.9.684). The library itself has no `main` and
 checks clean on 0.9.690. But this package's two test programs and its eight examples, which ship in the package, have
 `fn int32 main()`, and none of them builds there.
@@ -400,8 +400,8 @@ fn uint8 main() { println(s: "uint8 main"); return 0ui8; }
 | `0.9.690+g735d65c8` | refused: "`main` returns the exit status in the platform's own type — write `fn uint8 main()`…" | prints |
 
 **Why it is a gap:** the new rule is sound (an `int32` status was truncated at exit without a word). But no compiler
-accepts both forms, so no program builds on both a tag and cstar's newest build. A package whose floor is a tag
-cannot switch until a tag carries the rule, and until then cstar's newest build can only be gated on an edited
+accepts both forms, so no program builds on both a tag and kama's newest build. A package whose floor is a tag
+cannot switch until a tag carries the rule, and until then kama's newest build can only be gated on an edited
 copy. Every published package with an example or a test program has this problem; for this one, that is ten
 programs.
 
@@ -412,7 +412,7 @@ programs.
   and the ten `main`s, is the maintainer's call, since a consumer then needs v0.9.690. The channel `send` (0.9.680)
   is in it too; `string.find` (0.9.706) is not.
 
-**Workaround, since 2026-10-20:** nothing in the tree. The gate on cstar's newest build runs on a scratch copy whose
+**Workaround, since 2026-10-20:** nothing in the tree. The gate on kama's newest build runs on a scratch copy whose
 `main`s say `fn uint8 main()`, a one-line change in each, since every `main` here returns the literal 0 or 1. On that
 copy, `tools/test.sh` is green on 0.9.690: the unit program, debug and release, and every example built. When a tag
 carries the rule, the floor and CI's pin move to it, and the ten `main`s change, in one commit.
@@ -449,7 +449,7 @@ builds on 0.9.706 and later. Run on both, `fn uint8 main()` on 0.9.707:
 | `0.9.707+ga9f325c3` | refused: "a local expects an `Optional<usize>`, so it cannot be given an `Optional<isize>`" | prints |
 
 The same fix closes all three: a window in which the old form is accepted with a word naming the new one, or a tag
-that carries them. The scratch copy for cstar's newest build would edit the relay's two sends too, if the
+that carries them. The scratch copy for kama's newest build would edit the relay's two sends too, if the
 live program were gated there; today only the unit program and the examples are.
 
 **Closed** 2026-10-20: the floor and CI's pin moved to `v0.9.690`, the first tag that carries 0.9.684's rule and
