@@ -6,7 +6,7 @@
 // the host; tls_ca trusts a CA of your own instead, tls_cert and tls_key give a client certificate, and
 // tls_verify=chain or none checks less. The files are read at each connect, so a renewed certificate is used by the
 // next connection, a reconnection included.
-import { core::println, core::env, redis::Config, redis::Connection, redis::RedisError, redis::TlsSession, redis::cmd,
+import { core::println, core::env::env, redis::Config, redis::Connection, redis::RedisError, redis::TlsSession, redis::cmd,
          redis::reply };
 
 unsafe fn string serverUrl() {

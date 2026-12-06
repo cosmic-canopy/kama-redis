@@ -151,7 +151,7 @@ fn int32 bytesTests() {
 
 fn int32 messageTests() {
     int32 f = 0;
-    RedisError eof = RedisError::Io(error: IoError.of(kind: IoErrorKind::UnexpectedEof));
+    RedisError eof = RedisError::Io(error: IoError.make(kind: IoErrorKind::UnexpectedEof));
     f = f + check(ok: eof.message() == "Server closed the connection", what: "message: a hangup in hiredis's words");
     RedisError late = RedisError::Timeout;
     f = f + check(ok: late.message() == "timed out", what: "message: Timeout");
@@ -166,8 +166,8 @@ fn int32 messageTests() {
     f = f + check(ok: match (none) { case Some(value: c): false; case None: true; }, what: "serverCode: None for a timeout");
 
     ConnectError tried = ConnectError.make();
-    tried.add(attempt: ConnectAttempt.make(place: "localhost at [::1]:6379", failure: IoError.of(kind: IoErrorKind::ConnectionRefused)));
-    tried.add(attempt: ConnectAttempt.make(place: "localhost at 127.0.0.1:6379", failure: IoError.of(kind: IoErrorKind::TimedOut)));
+    tried.add(attempt: ConnectAttempt.make(place: "localhost at [::1]:6379", failure: IoError.make(kind: IoErrorKind::ConnectionRefused)));
+    tried.add(attempt: ConnectAttempt.make(place: "localhost at 127.0.0.1:6379", failure: IoError.make(kind: IoErrorKind::TimedOut)));
     RedisError failed = RedisError::Connect(error: give tried);
     string m = failed.message();
     f = f + check(ok: m == "Could not connect to localhost at [::1]:6379: connection refused\nCould not connect to localhost at 127.0.0.1:6379: Connection timed out",

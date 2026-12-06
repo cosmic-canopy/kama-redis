@@ -3,7 +3,7 @@
 // replySetups) rather than typed here. Then the edges, and every resp vector read as each type, which must be Ok or
 // Err and never a panic.
 import { std::collections::DynamicArray, std::collections::ConstView, std::collections::Map, std::collections::Set,
-         std::fmt::parse, std::fmt::ParseError,
+         std::fmt::Parseable, std::fmt::ParseError,
          redis::reply, redis::replyOpt, redis::replyOpts, redis::replyRecord, redis::replyRecordOpt, redis::RedisError,
          redis::resp::Value, redis::resp::Reader, redis::resp::Read,
          redis_unit_tests::check, unhex, serverVersions, replyNames, replyCommands, replyHex, replySetups, respNames,
@@ -161,12 +161,12 @@ fn DynamicArray<uint8> argBytes(const ref string shown) {
 }
 
 fn int64 intOf(const ref string text) {
-    Result<int64, ParseError> p = parse::<int64>(s: text);
+    Result<int64, ParseError> p = Parseable::<int64>.parse(text: text);
     return match (p) { case Ok(value: v): v; case Err(error: e): { panic(msg: "reply_test: not an integer: ${text}"); } };
 }
 
 fn float64 floatOf(const ref string text) {
-    Result<float64, ParseError> p = parse::<float64>(s: text);
+    Result<float64, ParseError> p = Parseable::<float64>.parse(text: text);
     return match (p) { case Ok(value: v): v; case Err(error: e): { panic(msg: "reply_test: not a float: ${text}"); } };
 }
 

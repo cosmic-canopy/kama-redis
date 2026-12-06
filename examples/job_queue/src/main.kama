@@ -5,7 +5,7 @@
 // that may have run is the caller's to decide about; the processing list is how this queue decides.
 //
 //   REDIS_URL=redis://127.0.0.1:6379 kama run examples/job_queue/kama.json
-import { core::println, core::env, redis::Config, redis::Connection, redis::Command, redis::RedisError, redis::cmd,
+import { core::println, core::env::env, redis::Config, redis::Connection, redis::Command, redis::RedisError, redis::cmd,
          redis::reply, redis::replyOpt };
 
 unsafe fn string serverUrl() {

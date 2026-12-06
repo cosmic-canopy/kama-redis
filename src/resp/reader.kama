@@ -1,6 +1,6 @@
 import { std::collections::DynamicArray, std::collections::FixedArray, std::collections::ConstView,
          std::collections::View, std::encoding::utf8::decode, std::encoding::utf8::Utf8Error,
-         std::fmt::parse, std::fmt::ParseError, ProtocolError, Value };
+         std::fmt::Parseable, std::fmt::ParseError, ProtocolError, Value };
 export { Reader, Limits, Read };
 
 // Turns bytes into RESP values as they arrive. Feed it what the socket gave, ask it for the next value: the answer
@@ -694,7 +694,7 @@ fn Optional<float64> readDouble(ConstView<uint8> b) {
 }
 
 fn Optional<float64> parseFloat(const ref string text) {
-    Result<float64, ParseError> r = parse::<float64>(s: text);
+    Result<float64, ParseError> r = Parseable::<float64>.parse(text: text);
     return match (r) { case Ok(value: v): Optional::Some(value: v); case Err(error: e): Optional::None; };
 }
 

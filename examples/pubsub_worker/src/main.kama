@@ -3,7 +3,7 @@
 // subscription with it, and `Reconnected` says that messages published meanwhile were missed.
 //
 //   REDIS_URL=redis://127.0.0.1:6379 kama run examples/pubsub_worker/kama.json
-import { core::println, core::env, std::collections::DynamicArray, std::concurrent::Isolate, std::time::Duration,
+import { core::println, core::env::env, std::collections::DynamicArray, std::concurrent::Isolate, std::time::Duration,
          std::time::sleep, std::encoding::utf8::decode, std::encoding::utf8::Utf8Error,
          redis::Config, redis::Connection, redis::Subscriber, redis::Delivery, redis::Message, redis::Command,
          redis::RedisError, redis::cmd, redis::reply };
@@ -85,7 +85,7 @@ fn uint8 main() {
     Isolate publisher = spawn publishAll(job: give job);
 
     int32 handled = work(sub: sub);
-    publisher.join();
+    give publisher.join();
     println(s: "handled ${handled} jobs");
     // Unsubscribe from everything, and take the connection back for commands.
     Result<Connection, RedisError> released = sub.release();

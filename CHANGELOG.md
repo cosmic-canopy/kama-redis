@@ -6,6 +6,21 @@ All notable changes to this package are recorded here. The format follows
 
 ## [Unreleased]
 
+Builds on kama 0.9.1073, no change to what it does. Needs **kama ≥ 0.9.1073**, up from 0.9.719, and **@kama/tls
+^0.1.9**, up from ^0.1.6.
+
+### Changed
+- **Needs kama 0.9.1073**, up from 0.9.719. std renamed what this package calls: `IoError.make(kind:)` (was `of`),
+  `Poller.open()` (was `create`) and `Parseable::<T>.parse(text:)` (was `std::fmt::parse::<T>(s:)`). A `Deserializer`
+  now answers `duplicateKey`, and the reply reader does so leniently, as it does `unknownField`: a reply that names one
+  key twice keeps the last value. No source builds on both 0.9.1073 and 0.9.841, so 0.3.0 stays the version for
+  compilers before it.
+- **Needs @kama/tls 0.1.9**, the first that builds on 0.9.1073.
+- The tests and examples import `env` from `core::env`, and write `give` on a consuming `join()`.
+
+Tested on 0.9.1073: the unit program on macOS arm64, debug and release; every example built; the live tests against
+Redis 8.10, debug and release. CI runs the unit program on Linux and macOS and the live tests on every server.
+
 ## [0.3.0] - 2026-10-26
 
 Scale (docs/ROADMAP.md, "Phase 7b"): a pool shared by isolates, client-side caching and a credentials provider, hardened

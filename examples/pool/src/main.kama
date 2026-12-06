@@ -2,7 +2,7 @@
 // INCRs, each on a lease of its own: at most two connections between all of them, and every INCR counted once.
 //
 //   REDIS_URL=redis://127.0.0.1:6379 kama run examples/pool/kama.json
-import { core::println, core::env, std::collections::DynamicArray, std::concurrent::Channel, std::concurrent::Sender, std::concurrent::Receiver,
+import { core::println, core::env::env, std::collections::DynamicArray, std::concurrent::Channel, std::concurrent::Sender, std::concurrent::Receiver,
          std::concurrent::Isolate,
          redis::Config, redis::RedisError, redis::cmd, redis::reply,
          redis::pool::Pool, redis::pool::PoolOptions, redis::pool::PoolShare, redis::pool::Lease };

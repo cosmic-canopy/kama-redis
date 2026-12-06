@@ -119,7 +119,7 @@ type resource Wire implements Sendable {
             Result<isize, IoError> r = this.link.read(into: this.reader.spare(minimum: READ_BYTES));
             match (r) {
                 case Ok(value: n): {
-                    if (n == 0) { return Result::Err(error: this.failure(error: IoError.of(kind: IoErrorKind::UnexpectedEof))); }
+                    if (n == 0) { return Result::Err(error: this.failure(error: IoError.make(kind: IoErrorKind::UnexpectedEof))); }
                     this.reader.commit(count: n);
                 }
                 case Err(error: e): {
@@ -163,7 +163,7 @@ type resource Wire implements Sendable {
             bool wait = false;
             match (r) {
                 case Ok(value: n): {
-                    if (n == 0) { return Result::Err(error: this.failure(error: IoError.of(kind: IoErrorKind::UnexpectedEof))); }
+                    if (n == 0) { return Result::Err(error: this.failure(error: IoError.make(kind: IoErrorKind::UnexpectedEof))); }
                     this.reader.commit(count: n);
                     return Result::Ok(value: Unit::Unit);
                 }

@@ -2,7 +2,7 @@
 // one round trip; a key can come back on more than one page, as SCAN promises, so the walk keeps what it has seen.
 //
 //   REDIS_URL=redis://127.0.0.1:6379 kama run examples/scan/kama.json
-import { core::println, core::env, std::collections::DynamicArray, std::collections::Set, redis::Config,
+import { core::println, core::env::env, std::collections::DynamicArray, std::collections::Set, redis::Config,
          redis::Connection, redis::Command, redis::Pipeline, redis::Replies, redis::RedisError, redis::Scan, redis::cmd,
          redis::reply };
 

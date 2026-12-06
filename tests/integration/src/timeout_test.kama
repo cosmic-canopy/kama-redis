@@ -100,7 +100,7 @@ unsafe fn int32 timeoutTests() {
     Instant zeroStart = monotonicNow();
     string released = ask(c: b, text: "BLPOP kr:t:zero 0");
     int64 zms = (monotonicNow() - zeroStart).asMillis();
-    worker.join();
+    give worker.join();
     f = f + check(ok: released == "[kr:t:zero, released]" && zms >= 600i64 && !b.isClosed(),
                   what: "timeout: BLPOP 0 under command_timeout=0.5 waits until another connection pushes, after ${zms} ms: ${released}");
 

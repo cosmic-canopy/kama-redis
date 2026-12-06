@@ -170,7 +170,7 @@ unsafe fn int32 liveTests(const ref string tail, const ref string protocol, cons
             Instant start = monotonicNow();
             string afar = shown(r: sub.next(timeout: Optional::None));
             int64 ms = (monotonicNow() - start).asMillis();
-            worker.join();
+            give worker.join();
             f = f + check(ok: afar == "message ${a} from afar" && ms >= 200i64 && ms < 9000i64,
                           what: "subscriber under ${protocol}: a message from another isolate, after ${ms} ms, waiting with no limit (${afar})");
         }

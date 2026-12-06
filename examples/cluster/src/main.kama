@@ -7,7 +7,7 @@
 // MSET or an MGET splits by slot (atomic in each slot, not across the cluster). A hash tag ({user:1}:name,
 // {user:1}:email) puts keys in one slot, so a transaction over them runs on one node, all or nothing. read_from=replica
 // in the URL sends reads to replicas.
-import { core::println, core::env, redis::Config, redis::Cluster, redis::Command, redis::Pipeline, redis::Replies,
+import { core::println, core::env::env, redis::Config, redis::Cluster, redis::Command, redis::Pipeline, redis::Replies,
          redis::TxOutcome, redis::RedisError, redis::cmd, redis::reply, redis::replyOpt, redis::resp::Value };
 
 unsafe fn string clusterUrl() {

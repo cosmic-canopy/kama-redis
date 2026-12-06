@@ -49,7 +49,7 @@ export { Connection, libraryName, libraryVersion };
 // This library's name and version, as CLIENT SETINFO's lib-name and lib-ver tell them to the server.
 // tools/test.sh checks the version against kama.json's.
 fn string libraryName() { return "kama-redis"; }
-fn string libraryVersion() { return "0.3.0"; }
+fn string libraryVersion() { return "0.3.1"; }
 
 // The most push messages a connection sets aside for `takePushes`; past it the oldest is dropped, and counted.
 comptime isize MAX_PUSHES = 1024;
@@ -451,7 +451,7 @@ type resource Connection implements Sendable {
                     i = i + 1;
                 }
                 if (all.length() == 0) {
-                    failures.add(attempt: ConnectAttempt.make(place: hostAndPort(config: config), failure: IoError.of(kind: IoErrorKind::NotFound)));
+                    failures.add(attempt: ConnectAttempt.make(place: hostAndPort(config: config), failure: IoError.make(kind: IoErrorKind::NotFound)));
                 }
             }
             case Err(error: e): { failures.add(attempt: ConnectAttempt.make(place: hostAndPort(config: config), failure: e)); }
@@ -1836,7 +1836,7 @@ type resource Opener implements Sendable {
             return Result::Ok(value: give socket);
         }
         Optional<SocketAddr> at = target.address();
-        SocketAddr address = match (at) { case Some(value: a): a; case None: { return Result::Err(error: IoError.of(kind: IoErrorKind::InvalidInput)); } };
+        SocketAddr address = match (at) { case Some(value: a): a; case None: { return Result::Err(error: IoError.make(kind: IoErrorKind::InvalidInput)); } };
         Result<Owned<TcpTransport>, IoError> made = new TcpTransport.connect(address: address, timeoutMs: timeoutMs);
         Owned<TcpTransport> tcp = match (give made) { case Ok(value: t): give t; case Err(error: e): { return Result::Err(error: e); } };
         if (this.keepIdle.asNanos() > 0i64) {

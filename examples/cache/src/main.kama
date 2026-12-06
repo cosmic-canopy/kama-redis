@@ -2,7 +2,7 @@
 // says the key changed: another client's write, or this connection's own.
 //
 //   REDIS_URL=redis://127.0.0.1:6379 kama run examples/cache/kama.json
-import { core::println, core::env, std::time::Duration,
+import { core::println, core::env::env, std::time::Duration,
          redis::Config, redis::Connection, redis::RedisError, redis::CacheConfig, redis::CacheStats, redis::cmd,
          redis::reply };
 

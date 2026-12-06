@@ -4,7 +4,7 @@
 //
 // REDIS_URL is any URL this package reads (redis://, rediss://, unix://, with options such as
 // ?command_timeout=2.5); without it, the server on this machine's default port.
-import { core::println, core::env, redis::Config, redis::Connection, redis::Command, redis::RedisError, redis::cmd,
+import { core::println, core::env::env, redis::Config, redis::Connection, redis::Command, redis::RedisError, redis::cmd,
          redis::reply, redis::replyOpt };
 
 unsafe fn string serverUrl() {

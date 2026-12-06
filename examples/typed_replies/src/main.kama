@@ -4,7 +4,7 @@
 //   REDIS_URL=redis://127.0.0.1:6379 kama run examples/typed_replies/kama.json
 //
 // Add ?protocol=2 to the URL to see the same values read from RESP2's replies.
-import { core::println, core::env, std::collections::DynamicArray, std::collections::Map, redis::Config, redis::Connection,
+import { core::println, core::env::env, std::collections::DynamicArray, std::collections::Map, redis::Config, redis::Connection,
          redis::Command, redis::RedisError, redis::cmd, redis::reply, redis::replyOpts };
 
 // A struct reads by its fields' names: HGETALL's map under RESP3, its flat list under RESP2. A struct that holds a

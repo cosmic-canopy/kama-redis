@@ -1,6 +1,6 @@
 // RedisArg and the cmd"…" tag, against the server: bytes, lists, Uuids, the integers' extremes and floats come back
 // as they went.
-import { std::collections::DynamicArray, std::collections::ConstView, std::fmt::f64Str, std::fmt::parse,
+import { std::collections::DynamicArray, std::collections::ConstView, std::fmt::f64Str, std::fmt::Parseable,
          std::fmt::ParseError, std::encoding::utf8::decode, std::encoding::utf8::Utf8Error,
          std::uuid::Uuid, redis::Connection, redis::Command, redis::cmd, redis::reply, redis::RedisError, redis::resp::Value,
          redis_integration_tests::check, open, mainUrl, ask, shown };
@@ -52,7 +52,7 @@ unsafe fn float64 score(ref Connection c, ref bool ok) {
 fn float64 parsed(ConstView<uint8> b, ref bool ok) {
     Result<string, Utf8Error> t = decode(bytes: b);
     string text = match (give t) { case Ok(value: s): give s; case Err(error: e): ""; };
-    Result<float64, ParseError> p = parse::<float64>(s: text);
+    Result<float64, ParseError> p = Parseable::<float64>.parse(text: text);
     return match (p) { case Ok(value: x): x; case Err(error: e): { ok = false; := -1.0; } };
 }
 

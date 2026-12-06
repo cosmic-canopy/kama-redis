@@ -72,7 +72,7 @@ type resource ServerSide implements ReliableStream, Sendable {
 
     public fn Result<isize, IoError> read(View<uint8> into) {
         isize available = this.inbound.length() - this.inAt;
-        if (available == 0) { return Result::Err(error: IoError.of(kind: IoErrorKind::WouldBlock)); }
+        if (available == 0) { return Result::Err(error: IoError.make(kind: IoErrorKind::WouldBlock)); }
         isize n = available;
         if (n > into.length()) { n = into.length(); }
         isize i = 0;
@@ -226,9 +226,9 @@ type resource FakeServer implements Transport, Sendable {
         this.handOn();
         isize available = this.toClient.length() - this.readAt;
         if (available == 0) {
-            if (this.hungUp && this.reset) { return Result::Err(error: IoError.of(kind: IoErrorKind::ConnectionReset)); }
+            if (this.hungUp && this.reset) { return Result::Err(error: IoError.make(kind: IoErrorKind::ConnectionReset)); }
             if (this.hungUp) { return Result::Ok(value: 0); }
-            return Result::Err(error: IoError.of(kind: IoErrorKind::WouldBlock));
+            return Result::Err(error: IoError.make(kind: IoErrorKind::WouldBlock));
         }
         isize n = available;
         if (n > this.chunk) { n = this.chunk; }
@@ -245,10 +245,10 @@ type resource FakeServer implements Transport, Sendable {
     // the write fails.
     public unsafe fn Result<isize, IoError> write(ConstView<uint8> bytes) {
         this.handOn();
-        if (this.hungUp && this.reset) { return Result::Err(error: IoError.of(kind: IoErrorKind::BrokenPipe)); }
+        if (this.hungUp && this.reset) { return Result::Err(error: IoError.make(kind: IoErrorKind::BrokenPipe)); }
         if (this.hungUp && this.resetting) { this.resetting = false; this.reset = true; }
         if (this.hungUp) { return Result::Ok(value: bytes.length()); }
-        if (this.blocked()) { return Result::Err(error: IoError.of(kind: IoErrorKind::WouldBlock)); }
+        if (this.blocked()) { return Result::Err(error: IoError.make(kind: IoErrorKind::WouldBlock)); }
         isize n = bytes.length();
         if (n > this.writeLimit) { n = this.writeLimit; }
         if (this.engine.length() > 0) {
@@ -555,7 +555,7 @@ type resource ScriptDialer implements Dialer, Sendable {
     }
 
     public unsafe fn Result<Owned<Transport>, IoError> dial(const ref DialTarget target, int32 timeoutMs) {
-        if (this.dials.length() == 0) { return Result::Err(error: IoError.of(kind: IoErrorKind::ConnectionRefused)); }
+        if (this.dials.length() == 0) { return Result::Err(error: IoError.make(kind: IoErrorKind::ConnectionRefused)); }
         isize at = 0;
         if (this.places.length() > 0) {
             string place = target.place();
@@ -565,13 +565,13 @@ type resource ScriptDialer implements Dialer, Sendable {
                 if (this.places[i] == place) { at = i; break; }
                 i = i + 1;
             }
-            if (at < 0) { return Result::Err(error: IoError.of(kind: IoErrorKind::ConnectionRefused)); }
+            if (at < 0) { return Result::Err(error: IoError.make(kind: IoErrorKind::ConnectionRefused)); }
             string unused = this.places.remove(index: at);
         }
         Dial d = this.dials.remove(index: at);
         match (give d) {
-            case Refuse: { return Result::Err(error: IoError.of(kind: IoErrorKind::ConnectionRefused)); }
-            case TimeOut: { return Result::Err(error: IoError.of(kind: IoErrorKind::TimedOut)); }
+            case Refuse: { return Result::Err(error: IoError.make(kind: IoErrorKind::ConnectionRefused)); }
+            case TimeOut: { return Result::Err(error: IoError.make(kind: IoErrorKind::TimedOut)); }
             case Serve(steps: s): {
                 Owned<Transport> fake = new FakeServer.make(steps: give s, chunk: 1, writeLimit: 3);
                 return Result::Ok(value: give fake);

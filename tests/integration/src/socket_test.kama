@@ -18,7 +18,7 @@ unsafe fn bool forward(ref UnixStream unix, ref TcpStream tcp, bool fromUnix, Vi
         case Err(error: e): { match (e.kind()) { case WouldBlock: { return true; } case _: { return false; } }; }
     };
     if (n <= 0) { return false; }
-    Result<Poller, IoError> made = Poller.create();
+    Result<Poller, IoError> made = Poller.open();
     Poller waiter = match (give made) { case Ok(value: p): give p; case Err(error: e): { return false; } };
     Result<Unit, IoError> watched = waiter.add(fd: toFd, interest: Interest::Write, token: 0);
     match (watched) { case Ok(value: u): { } case Err(error: e): { return false; } };
@@ -45,7 +45,7 @@ comptime uint64 TCP_SIDE = 1;
 unsafe fn void pump(UnixStream unix, TcpStream tcp) {
     Result<Unit, IoError> a = unix.setNonBlocking(on: true);
     Result<Unit, IoError> b = tcp.setNonBlocking(on: true);
-    Result<Poller, IoError> made = Poller.create();
+    Result<Poller, IoError> made = Poller.open();
     Poller p = match (give made) { case Ok(value: x): give x; case Err(error: e): { return; } };
     isize uf = unix.rawHandle();
     isize tf = tcp.rawHandle();
@@ -84,7 +84,7 @@ type resource Relay implements Sendable {
     // ends the relay after 10 seconds, so a failing test cannot hang the run.
     public unsafe fn void run() {
         Result<Unit, IoError> nb = this.listener.setNonBlocking(on: true);
-        Result<Poller, IoError> made = Poller.create();
+        Result<Poller, IoError> made = Poller.open();
         Poller p = match (give made) { case Ok(value: x): give x; case Err(error: e): { Result<Unit, Undelivered<int32>> r = this.done.send(item: -1); return; } };
         Result<Unit, IoError> watched = p.add(fd: this.listener.rawHandle(), interest: Interest::Read, token: 0);
         match (watched) { case Ok(value: u): { } case Err(error: e): { Result<Unit, Undelivered<int32>> r = this.done.send(item: -1); return; } };

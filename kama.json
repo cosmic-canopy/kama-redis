@@ -1,14 +1,14 @@
 {
   "name": "@kama/redis",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "license": "MIT OR Apache-2.0",
   "kind": "library",
-  "kama": ">=0.9.719",
+  "kama": ">=0.9.1073",
   "description": "Redis and Valkey client in pure kama: RESP2 and RESP3, TLS, pipelining, pub/sub, cluster and sentinel",
   "repository": "https://github.com/cosmic-canopy/kama-redis",
   "keywords": ["redis", "valkey", "resp", "database", "cache"],
   "dependencies": {
-    "@kama/tls": { "version": "^0.1.6" }
+    "@kama/tls": { "version": "^0.1.9" }
   },
   "publish": {
     "exclude": [

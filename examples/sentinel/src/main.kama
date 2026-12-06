@@ -9,7 +9,7 @@
 // Every reconnect asks the sentinels again, so after a failover the next call reaches the new master. A call the
 // failover cut off fails with its error, since it may have run; a write the old master refused as READONLY never ran,
 // and is sent once more on its own. role=replica in the URL connects to a replica instead, for reads.
-import { core::println, core::env, redis::Config, redis::Connection, redis::Command, redis::RedisError, redis::ServerInfo, redis::cmd,
+import { core::println, core::env::env, redis::Config, redis::Connection, redis::Command, redis::RedisError, redis::ServerInfo, redis::cmd,
          redis::reply, redis::replyOpt };
 
 unsafe fn string sentinelUrl() {

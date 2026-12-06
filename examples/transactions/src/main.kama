@@ -2,7 +2,7 @@
 // runs again from fresh reads whenever another client changes either account first.
 //
 //   REDIS_URL=redis://127.0.0.1:6379 kama run examples/transactions/kama.json
-import { core::println, core::env, redis::Config, redis::Connection, redis::Command, redis::Pipeline, redis::Replies,
+import { core::println, core::env::env, redis::Config, redis::Connection, redis::Command, redis::Pipeline, redis::Replies,
          redis::RedisError, redis::TxOutcome, redis::TxBody, redis::cmd, redis::reply };
 
 unsafe fn string serverUrl() {

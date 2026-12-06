@@ -2,7 +2,7 @@
 // (fake_server.kama's `secure`), with the test PKI tools/gen-test-certs.sh writes, found through REDISTEST_CERTDIR
 // (tools/test.sh sets it). Every case reads one byte at a time and writes three at a time, so every TLS record is
 // split everywhere it can be.
-import { core::println, core::env, std::collections::DynamicArray, std::collections::View, std::collections::ConstView,
+import { core::println, core::env::env, std::collections::DynamicArray, std::collections::View, std::collections::ConstView,
          std::io::IoError, std::io::IoErrorKind, std::net::SocketAddr, std::net::resolve,
          std::memory::Owned, std::time::Duration, std::fs::readFile, std::fs::writeFile,
          tls::TlsConfig, tls::TlsError, tls::Verify, tls::TlsVersion as EngineVersion,
@@ -116,7 +116,7 @@ unsafe fn string pinged(Result<Connection, RedisError> r) {
 // (tls-at-plaintext in server_vectors.kama).
 type resource Silence implements Transport, Sendable {
     public ctor make() { }
-    public fn Result<isize, IoError> read(View<uint8> into) { return Result::Err(error: IoError.of(kind: IoErrorKind::WouldBlock)); }
+    public fn Result<isize, IoError> read(View<uint8> into) { return Result::Err(error: IoError.make(kind: IoErrorKind::WouldBlock)); }
     public fn Result<isize, IoError> write(ConstView<uint8> bytes) { return Result::Ok(value: bytes.length()); }
     public fn Result<Ready, IoError> wait(Interest interest, int32 timeoutMs) { return Result::Ok(value: Ready.of(readable: false, writable: true)); }
     public fn void shutdown() { }
@@ -153,7 +153,7 @@ type resource Cut implements Transport, Sendable {
 
     public unsafe fn Result<isize, IoError> read(View<uint8> into) {
         if (this.given >= this.limit) {
-            if (this.stalling) { return Result::Err(error: IoError.of(kind: IoErrorKind::WouldBlock)); }
+            if (this.stalling) { return Result::Err(error: IoError.make(kind: IoErrorKind::WouldBlock)); }
             return Result::Ok(value: 0);
         }
         isize room = this.limit - this.given;

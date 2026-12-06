@@ -19,7 +19,7 @@ the matching part of its code before designing something here. Copy what fits; d
   The cstar project reads that file and fixes from it, usually within a session. So do not build a
   workaround you would not want to delete. If a workaround is unavoidable, name it in the entry.
 
-**The package needs kama ≥ 0.9.719**, declared as `"kama"` in every manifest here, and CI pins `v0.9.719`. That is the
+**The package needs kama ≥ 0.9.1073**, declared as `"kama"` in every manifest here, and CI pins `v0.9.1073`. That is the
 first tagged compiler with everything this package relies on (users install tagged releases):
 - the registry keys `description`, `repository` and `keywords` in `kama.json` (0.9.523);
 - `copy` through an enum whose payloads copy, `Optional<string>` included (0.9.527, KRD-4);
@@ -43,6 +43,9 @@ first tagged compiler with everything this package relies on (users install tagg
 - `Poller` over each OS's own mechanism (0.9.717–0.9.718, KR-230): `add` takes a token and answers a `Result`, and a
   wait fills an `Events` list. `std::net::Ready` and `readyFor` are gone, and no tag before v0.9.719 has the new form
   (KRD-16).
+- std's renames in v0.9.1073, where no source builds on both it and v0.9.841: `IoError.make(kind:)` (was `of`),
+  `Poller.open()` (was `create`), `Parseable::<T>.parse(text:)` (was `std::fmt::parse::<T>(s:)`), `core::env::env`
+  (was `core::env`), the `Deserializer` member `duplicateKey`, and `give` on a consuming call such as `join()`.
 
 Verified on v0.9.675 (2026-10-19, the build the registry published 0.1.0 with), for 0.2.0 on the v0.9.707 tag
 (2026-10-21, the newest tag and cstar's newest build), and for 0.3.0 on the v0.9.719 tag and cstar's

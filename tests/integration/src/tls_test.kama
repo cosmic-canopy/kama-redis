@@ -120,7 +120,7 @@ comptime uint64 SERVER_SIDE = 1;
 unsafe fn void pump(TcpStream client, TcpStream server) {
     Result<Unit, IoError> a = client.setNonBlocking(on: true);
     Result<Unit, IoError> b = server.setNonBlocking(on: true);
-    Result<Poller, IoError> made = Poller.create();
+    Result<Poller, IoError> made = Poller.open();
     Poller p = match (give made) { case Ok(value: x): give x; case Err(error: e): { return; } };
     isize cf = client.rawHandle();
     isize sf = server.rawHandle();
@@ -160,7 +160,7 @@ type resource SniRelay implements Sendable {
     // connection to the TLS port. A connection that never comes ends the relay after 10 seconds.
     public unsafe fn void run() {
         Result<Unit, IoError> nb = this.listener.setNonBlocking(on: true);
-        Result<Poller, IoError> made = Poller.create();
+        Result<Poller, IoError> made = Poller.open();
         Poller p = match (give made) { case Ok(value: x): give x; case Err(error: e): { Result<Unit, Undelivered<string>> r = this.seen.send(item: "poller"); return; } };
         Result<Unit, IoError> watched = p.add(fd: this.listener.rawHandle(), interest: Interest::Read, token: 0);
         match (watched) { case Ok(value: u): { } case Err(error: e): { Result<Unit, Undelivered<string>> r = this.seen.send(item: "poller"); return; } };

@@ -3,7 +3,7 @@
 // it never ran, so sending it again is safe.
 //
 //   REDIS_URL=redis://127.0.0.1:6379 kama run examples/scripts/kama.json
-import { core::println, core::env, redis::Config, redis::Connection, redis::RedisError, redis::Script, redis::ScriptCall,
+import { core::println, core::env::env, redis::Config, redis::Connection, redis::RedisError, redis::Script, redis::ScriptCall,
          redis::cmd, redis::reply };
 
 unsafe fn string serverUrl() {

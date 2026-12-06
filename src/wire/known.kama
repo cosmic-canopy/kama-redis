@@ -1,4 +1,4 @@
-import { std::collections::ConstView, std::time::Duration, std::fmt::parse, std::fmt::ParseError,
+import { std::collections::ConstView, std::time::Duration, std::fmt::Parseable, std::fmt::ParseError,
          std::encoding::utf8::decode, std::encoding::utf8::Utf8Error, redis::Command, redis::RedisError,
          redis::ServerError, redis::resp::Value, Deadline, decimal };
 export { admit, serverError, isWatch, watchEffect, named, Wait, blockingWait, later, callDeadline };
@@ -217,7 +217,7 @@ fn Wait streamWait(const ref Command command) {
 fn Wait seconds(ConstView<uint8> part) {
     Result<string, Utf8Error> t = decode(bytes: part);
     string text = match (give t) { case Ok(value: x): give x; case Err(error: e): ""; };
-    Result<float64, ParseError> p = parse::<float64>(s: text);
+    Result<float64, ParseError> p = Parseable::<float64>.parse(text: text);
     bool number = match (p) { case Ok(value: x): true; case Err(error: e): false; };
     if (!number) { return noWait(); }
     float64 secs = match (p) { case Ok(value: x): x; case Err(error: e): 0.0; };

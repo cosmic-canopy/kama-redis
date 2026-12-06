@@ -227,7 +227,7 @@ type resource ClusterSubscriber implements Sendable {
             i = i + 1;
         }
         if (all && handles.length() > 0) {
-            Result<Poller, IoError> made = Poller.create();
+            Result<Poller, IoError> made = Poller.open();
             bool polled = false;
             match (give made) {
                 case Ok(value: p): {

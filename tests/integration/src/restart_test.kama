@@ -104,7 +104,7 @@ unsafe fn int32 restartTests() {
     string pushed = ask(c: admin, text: "RPUSH kr:restart:queue late");
     sleep(d: Duration.fromMillis(ms: 300i64));
     string left = ask(c: admin, text: "LLEN kr:restart:queue");
-    worker.join();
+    give worker.join();
     f = f + check(ok: back == "PONG" && pushed == "1" && left == "1",
                   what: "restart: a BLPOP in flight is not sent again after the restart (${pushed} pushed, ${left} left)");
 

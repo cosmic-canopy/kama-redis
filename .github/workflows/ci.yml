@@ -29,7 +29,7 @@ jobs:
       matrix:
         include:
           - { os: ubuntu-latest, name: linux-x64 }
-          - { os: macos-14, name: macos-arm64 }
+          - { os: macos-26, name: macos-arm64 }
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v5
@@ -38,7 +38,7 @@ jobs:
       # Raise it deliberately, in the same commit that raises the manifests' "kama" floor.
       - name: Install kama
         env:
-          KAMA_VERSION: v0.9.719
+          KAMA_VERSION: v0.9.1073
         run: |
           curl -fsSL https://kama-lang.org/install.sh | sh
           echo "$HOME/.kama/bin" >> "$GITHUB_PATH"
@@ -63,7 +63,7 @@ jobs:
 
       - name: Install kama
         env:
-          KAMA_VERSION: v0.9.719
+          KAMA_VERSION: v0.9.1073
         run: |
           curl -fsSL https://kama-lang.org/install.sh | sh
           echo "$HOME/.kama/bin" >> "$GITHUB_PATH"

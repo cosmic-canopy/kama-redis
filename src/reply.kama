@@ -1,4 +1,4 @@
-import { std::collections::DynamicArray, std::collections::ConstView, std::memory::Owned, std::fmt::parse,
+import { std::collections::DynamicArray, std::collections::ConstView, std::memory::Owned, std::fmt::Parseable,
          std::fmt::ParseError, std::fmt::i64Str, std::fmt::f64Str, std::encoding::utf8::decode,
          std::encoding::utf8::Utf8Error, redis::RedisError, redis::ServerError, redis::resp::Value,
          redis::wire::decimal, redis::wire::unsignedDecimal };
@@ -608,6 +608,8 @@ type resource ReplyReader implements Deserializer {
     // A key that names no field of the struct being read: its value is skipped, so a newer server's extra field reads
     // as before.
     public fn void unknownField() { this.skipValue(); }
+    // Lenient, as `unknownField` is: a reply that names one key twice keeps the last value.
+    public fn void duplicateKey() { }
 
     // A map here is read as its pairs (std Map's array of entries), which serves a RESP3 map, a flat RESP2 array and
     // an array of pairs alike, so the answer is no.
@@ -721,10 +723,10 @@ fn Optional<float64> realOf(ConstView<uint8> b, bool narrow) {
     string text = match (give t) { case Some(value: x): give x; case None: ""; };
     if (text.length() == 0) { return Optional::None; }
     if (narrow) {
-        Result<float32, ParseError> p32 = parse::<float32>(s: text);
+        Result<float32, ParseError> p32 = Parseable::<float32>.parse(text: text);
         return match (p32) { case Ok(value: x): Optional::Some(value: cast<float64>(x)); case Err(error: e): Optional::None; };
     }
-    Result<float64, ParseError> p = parse::<float64>(s: text);
+    Result<float64, ParseError> p = Parseable::<float64>.parse(text: text);
     return match (p) { case Ok(value: x): Optional::Some(value: x); case Err(error: e): Optional::None; };
 }
 
