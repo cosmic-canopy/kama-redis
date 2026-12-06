@@ -1,10 +1,11 @@
 # Roadmap
 
-Where this is, 2026-10-26: phases 0 to 7b are done, on kama v0.9.719 (the floor and CI's pin; the newest tag is
-v0.9.734, and cstar's newest build `0.9.744+g90169f87`; the package checks clean on both). **0.1.0, a complete client
+Where this is, 2026-12-06: phases 0 to 7b are done, on kama v0.9.1073 (the floor, CI's pin and the newest tag). **0.1.0,
+a complete client
 for one server, is published** (2026-10-19, from `146a4d8`). **0.2.0, Cluster and Sentinel, is published** (2026-10-21,
 from `f9b7d38`). **0.3.0, scale, is published** (2026-10-26, from `c1410b5`): a pool shared by isolates, client-side
-caching, a credentials provider, hardened across failovers, ported to v0.9.719's `Poller`. **Phase 8 (0.4.0, typed
+caching, a credentials provider, hardened across failovers, ported to v0.9.719's `Poller`. **0.3.1** builds on
+v0.9.1073 and `@kama/tls` 0.1.9 (2026-12-06), with no change to what it does. **Phase 8 (0.4.0, typed
 commands and the modules) is next:** "Phase 8: where to start", just below, is its session plan, with nine decisions
 for the maintainer and what comes before its step 1 (the vectors' sources, KRD-15). "Phase 7b: where to start" has
 what each of 0.3.0's steps did, and "Parity with the peers" (surveyed 2026-10-21) is why the releases hold what they

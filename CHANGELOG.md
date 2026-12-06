@@ -4,7 +4,7 @@ All notable changes to this package are recorded here. The format follows
 [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.1.0/), and versions follow
 [SemVer](https://semver.org/). In 0.x, a minor bump may break.
 
-## [Unreleased]
+## [0.3.1] - 2026-12-06
 
 Builds on kama 0.9.1073, no change to what it does. Needs **kama ≥ 0.9.1073**, up from 0.9.719, and **@kama/tls
 ^0.1.9**, up from ^0.1.6.
